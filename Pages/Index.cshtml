@@ -1,0 +1,29 @@
+﻿@page
+@using Notes.Models
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+
+@Html.AntiForgeryToken()
+
+<h1>Мои заметки</h1>
+<div class="notes-container" data-reorder-url="@Url.Page("/Index", "Reorder")">
+    <div class="note-root">
+        <form class="editable-note-form" method="post" asp-page-handler="Add">
+            <partial name="Components/_EditableNote" model="new EditableNote()" />
+            <button type="submit" class="editable-note-submit">+</button>
+        </form>
+    </div>
+    @foreach (var note in Model.Notes)
+    {
+        <div data-note-id="@note.Id" data-reorderable draggable="true">
+            <partial name="Components/_Note" model="note" />
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script src="~/js/toggle-importance.js" asp-append-version="true"></script>
+    <script src="~/js/note-reorder.js" asp-append-version="true"></script>
+}
